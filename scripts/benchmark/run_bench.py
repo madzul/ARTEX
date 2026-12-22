@@ -217,6 +217,7 @@ def create_task(api: Api, args, corpus_url: str, gt: dict) -> dict:
         "company_ids": [cid],
         "goal": goal,
         "timeout_seconds": args.task_timeout,
+        "turbo": True,  # unattended run: nobody is there to approve requests
     }
     if getattr(args, "llm_profiles", ""):
         task_body["llm_profile_ids"] = [int(x) for x in args.llm_profiles.split(",") if x.strip()]
