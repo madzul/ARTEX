@@ -286,13 +286,18 @@ func TestConversationTurboResolveFunctions(t *testing.T) {
 	}
 	defer d.Close()
 
-	// Default conversation has Turbo ON.
-	convOn, err := d.CreateConversation("auto", "turbo on chat", nil)
+	// Default conversation has Turbo OFF.
+	convDefault, err := d.CreateConversation("auto", "default chat", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !convOn.Turbo {
-		t.Fatal("default conversation should have turbo=true")
+	if convDefault.Turbo {
+		t.Fatal("default conversation should have turbo=false")
+	}
+	// Explicit turbo=true conversation.
+	convOn, err := d.CreateConversationWithOptions("auto", "turbo on chat", nil, false, true)
+	if err != nil {
+		t.Fatal(err)
 	}
 	// Explicit turbo=false conversation.
 	convOff, err := d.CreateConversationWithOptions("auto", "turbo off chat", nil, true, false)
@@ -894,7 +899,7 @@ func TestDeleteConversationConcurrentWithResolveTargetRequestTurbo(t *testing.T)
 	defer d.Close()
 
 	for i := 0; i < 15; i++ {
-		conv, err := d.CreateConversation("auto", fmt.Sprintf("race-conv-%d", i), nil)
+		conv, err := d.CreateConversationWithOptions("auto", fmt.Sprintf("race-conv-%d", i), nil, false, true)
 		if err != nil {
 			t.Fatal(err)
 		}

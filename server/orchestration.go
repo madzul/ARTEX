@@ -355,7 +355,7 @@ func (s *Server) toolSpawnTask() actool.CoreTool {
 			var gate *bool
 			var blockRules []db.TaskInterceptRuleInput
 			var callerID int64
-			turbo := true
+			turbo := false
 			if scope, ok := intercept.TargetScopeFromContext(ctx); ok {
 				if scope.Turbo != nil {
 					turbo = scope.Turbo()
